@@ -3,13 +3,17 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.33424.131
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MealPOC", "MealPOC.csproj", "{0AFBEC68-FB34-4D59-A07F-D98ABB79F535}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MealPOC", "MealPOC.csproj", "{0AFBEC68-FB34-4D59-A07F-D98ABB79F535}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MealBL", "..\MealBL\MealBL.csproj", "{B7F31DB7-94E1-4074-BA89-5BB913F192E4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MealBL", "..\MealBL\MealBL.csproj", "{B7F31DB7-94E1-4074-BA89-5BB913F192E4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MealDL", "..\MealDL\MealDL.csproj", "{E517C660-A89F-4904-9F2A-CD89E21B70A3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MealDL", "..\MealDL\MealDL.csproj", "{E517C660-A89F-4904-9F2A-CD89E21B70A3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MealModel", "..\MealModel\MealModel.csproj", "{7070A74A-0BAE-46F3-B035-AB2BFC2C740A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MealModel", "..\MealModel\MealModel.csproj", "{7070A74A-0BAE-46F3-B035-AB2BFC2C740A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MealDAL", "..\MealDAL\MealDAL.csproj", "{8ACCC74A-404C-4C53-B9BA-DB434DBC8880}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MealCommon", "..\MealCommon\MealCommon.csproj", "{6755E463-1B4D-497B-92C8-98B2DEF4368D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +37,14 @@ Global
 		{7070A74A-0BAE-46F3-B035-AB2BFC2C740A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7070A74A-0BAE-46F3-B035-AB2BFC2C740A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7070A74A-0BAE-46F3-B035-AB2BFC2C740A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8ACCC74A-404C-4C53-B9BA-DB434DBC8880}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8ACCC74A-404C-4C53-B9BA-DB434DBC8880}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8ACCC74A-404C-4C53-B9BA-DB434DBC8880}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8ACCC74A-404C-4C53-B9BA-DB434DBC8880}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6755E463-1B4D-497B-92C8-98B2DEF4368D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6755E463-1B4D-497B-92C8-98B2DEF4368D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6755E463-1B4D-497B-92C8-98B2DEF4368D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6755E463-1B4D-497B-92C8-98B2DEF4368D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
