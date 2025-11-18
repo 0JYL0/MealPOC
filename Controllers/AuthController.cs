@@ -1,13 +1,9 @@
-﻿using MealBL.IRepository;
+using MealBL.IRepository;
 using MealModel;
+using MealPOC.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.VisualBasic;
-using System.IdentityModel.Tokens.Jwt;
-using System.Reflection.Metadata;
-using System.Security.Claims;
-using System.Text;
 using Constants = MealCommon.Constants;
+using MealPOC.Helpers;
 
 namespace MealPOC.Controllers
 {
@@ -16,60 +12,26 @@ namespace MealPOC.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IMealRepoBL mealRepo;
-        IConfiguration _configuration;
-        public AuthController(IConfiguration configuration, IMealRepoBL mealRepo)
+        private readonly ITokenService _tokenService;
+
+        public AuthController(IMealRepoBL mealRepo, ITokenService tokenService)
         {
-            _configuration = configuration;
             this.mealRepo = mealRepo;
+            _tokenService = tokenService;
         }
 
         [HttpPost(Constants.AUTHENTICATION)]
-        public IActionResult Auth(Auth auth)
+        public async Task<IActionResult> Auth(Auth auth)
         {
-            var employee = mealRepo.Authenticate(auth.Username, auth.Password);
+            var employee = await mealRepo.Authenticate(auth.Username, auth.Password);
 
             if (employee != null)
             {
-                return Ok(new
-                {
-                    StatusCode = 200,
-                    Employee = employee.Result,
-                    Token = CreateToken(employee.Result)
-                });
+                return Ok(new ApiResponse(200, "Login successful", new { Employee = employee, Token = _tokenService.CreateToken(employee) }));
             }
 
-            return BadRequest();
+            return Unauthorized(new ApiResponse(401, "Invalid credentials"));
 
-        }
-        private string CreateToken(EmployeeBE employeeBE)
-        {
-            var issuer = _configuration[Constants.ISSUER];
-            var audience = _configuration[Constants.AUDIENCE];
-            var key = Encoding.UTF8.GetBytes(_configuration[Constants.SECRETKEY]);
-            var signingCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha512Signature);
-
-            var subject = new ClaimsIdentity(new[]
-            {
-                new Claim(JwtRegisteredClaimNames.Sub, employeeBE.Name),
-                new Claim(JwtRegisteredClaimNames.Email, employeeBE.UserName),
-            });
-
-            var expires = DateTime.UtcNow.AddMinutes(Convert.ToInt32(_configuration[Constants.EXPIRATION]));
-
-            var tokenDescriptor = new SecurityTokenDescriptor
-            {
-                Subject = subject,
-                Expires = expires,
-                Issuer = issuer,
-                Audience = audience,
-                SigningCredentials = signingCredentials
-            };
-
-            var tokenHandler = new JwtSecurityTokenHandler();
-            var token = tokenHandler.CreateToken(tokenDescriptor);
-            var jwtToken = tokenHandler.WriteToken(token);
-
-            return jwtToken;
         }
     }
 }
